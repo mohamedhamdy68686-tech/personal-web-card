@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mohamed Hamdy is a second-year Computer Science student at Suez Canal University who enjoys programming, tennis, and swimming.">
+  <meta name="theme-color" content="#172033">
+  <title>Mohamed Hamdy | Personal Web Card</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #172033;
+      --navy-light: #24314b;
+      --orange: #ec6245;
+      --teal: #219d91;
+      --ink: #20283a;
+      --muted: #687386;
+      --paper: #ffffff;
+      --background: #f1f3f7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 42px 20px;
+      display: grid;
+      place-items: center;
+      background: var(--background);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .page-shell {
+      width: min(100%, 920px);
+    }
+
+    .top-panel {
+      min-height: 230px;
+      padding: 34px 46px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: #fff;
+      background: var(--navy);
+      border-radius: 22px 22px 0 0;
+    }
+
+    .mark {
+      width: 72px;
+      height: 72px;
+      flex: 0 0 72px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--orange);
+      font-size: 32px;
+      font-weight: 700;
+    }
+
+    .top-panel h1 {
+      margin: 0 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(27px, 4vw, 36px);
+    }
+
+    .top-panel p {
+      margin: 0;
+      color: #cbd2df;
+      font-size: 14px;
+    }
+
+    .content-panel {
+      position: relative;
+      padding: 38px 46px 44px;
+      background: var(--paper);
+      border-radius: 0 0 22px 22px;
+      box-shadow: 0 18px 48px rgba(23, 32, 51, 0.10);
+    }
+
+    .language-button {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      padding: 9px 15px;
+      border: 1px solid #dce1e9;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .language-button:hover,
+    .language-button:focus-visible {
+      border-color: var(--orange);
+      outline: none;
+    }
+
+    .profile-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 230px;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .profile-copy h2 {
+      margin: 0 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(25px, 3.5vw, 31px);
+    }
+
+    .tagline {
+      margin: 0 0 22px;
+      color: var(--teal);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .intro {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .profile-copy h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .skill-list li {
+      padding: 8px 12px;
+      border-radius: 7px;
+      background: #edf6f5;
+      color: #237c74;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .portrait-wrap {
+      width: 220px;
+      height: 250px;
+      overflow: hidden;
+      justify-self: end;
+      border: 7px solid #f0f2f6;
+      border-radius: 18px;
+      background: #edf0f5;
+    }
+
+    .portrait-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center 34%;
+    }
+
+    .contact-area {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid #e8ebf0;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 15px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+
+    .contact-link:hover,
+    .contact-link:focus-visible {
+      background: var(--navy-light);
+      transform: translateY(-2px);
+      outline: 2px solid var(--orange);
+      outline-offset: 2px;
+    }
+
+    .contact-link.secondary {
+      background: var(--orange);
+    }
+
+    .contact-link.secondary:hover,
+    .contact-link.secondary:focus-visible {
+      background: #d94f33;
+    }
+
+    .footer-note {
+      margin: 24px 0 0;
+      color: #8992a1;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    [dir="rtl"] .language-button {
+      right: auto;
+      left: 28px;
+    }
+
+    [dir="rtl"] .profile-copy {
+      text-align: right;
+    }
+
+    [dir="rtl"] .portrait-wrap {
+      justify-self: start;
+    }
+
+    [dir="rtl"] .contact-area {
+      justify-content: flex-start;
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: 18px 12px;
+      }
+
+      .top-panel {
+        min-height: 175px;
+        padding: 28px 24px;
+        border-radius: 16px 16px 0 0;
+      }
+
+      .mark {
+        width: 60px;
+        height: 60px;
+        flex-basis: 60px;
+        font-size: 26px;
+      }
+
+      .content-panel {
+        padding: 68px 24px 30px;
+        border-radius: 0 0 16px 16px;
+      }
+
+      .profile-layout {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
+
+      .portrait-wrap {
+        width: min(100%, 250px);
+        height: 270px;
+        justify-self: center;
+        grid-row: 1;
+      }
+
+      [dir="rtl"] .portrait-wrap {
+        justify-self: center;
+      }
+
+      [dir="rtl"] .profile-copy {
+        text-align: right;
+      }
+
+      .language-button {
+        top: 18px;
+        right: 22px;
+      }
+
+      [dir="rtl"] .language-button {
+        right: auto;
+        left: 22px;
+      }
+
+      .contact-area {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .contact-link {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="top-panel">
+      <div class="mark" aria-hidden="true">MH</div>
+      <div>
+        <h1>Personal Web Card</h1>
+        <p>Get to know me</p>
+      </div>
+    </header>
+
+    <section class="content-panel" aria-label="Personal profile">
+      <button class="language-button" id="languageToggle" type="button" aria-label="Switch to Arabic">العربية</button>
+
+      <div id="englishContent" class="profile-layout">
+        <div class="profile-copy">
+          <h2>Mohamed Hamdy</h2>
+          <p class="tagline">Second-Year Computer Science Student | Aspiring Web Developer</p>
+          <p class="intro">Hello! I am a second-year student at the Faculty of Computers and Information, Suez Canal University. I enjoy programming and learning how to build useful websites. In my free time, I like playing tennis and swimming. I am always interested in learning new things and improving my problem-solving skills.</p>
+          <h3>Skills &amp; Interests</h3>
+          <ul class="skill-list">
+            <li>Programming</li>
+            <li>Tennis</li>
+            <li>Swimming</li>
+          </ul>
+        </div>
+        <div class="portrait-wrap">
+          <img src="images/profile.webp" alt="Portrait of Mohamed Hamdy wearing a red jacket over a black hoodie" width="1024" height="1536">
+        </div>
+      </div>
+
+      <div id="arabicContent" class="profile-layout" dir="rtl" lang="ar" hidden>
+        <div class="profile-copy">
+          <h2>محمد حمدي</h2>
+          <p class="tagline">طالب بالفرقة الثانية بكلية الحاسبات والمعلومات | مهتم بتطوير الويب</p>
+          <p class="intro">أهلًا! أنا طالب بالفرقة الثانية في كلية الحاسبات والمعلومات بجامعة قناة السويس. بحب البرمجة وتعلّم كيفية إنشاء مواقع ويب مفيدة. وفي وقت فراغي بحب لعب التنس والسباحة. دائمًا مهتم بتعلّم حاجات جديدة وتطوير مهاراتي في حل المشكلات.</p>
+          <h3>المهارات والاهتمامات</h3>
+          <ul class="skill-list">
+            <li>البرمجة</li>
+            <li>التنس</li>
+            <li>السباحة</li>
+          </ul>
+        </div>
+        <div class="portrait-wrap">
+          <img src="images/profile.webp" alt="صورة شخصية لمحمد حمدي يرتدي جاكيت أحمر فوق هودي أسود" width="1024" height="1536">
+        </div>
+      </div>
+
+      <nav class="contact-area" aria-label="Contact links">
+        <a class="contact-link" href="mailto:mohamed.hamdy68686@gmail.com">
+          <span aria-hidden="true">✉</span>
+          <span>Email Me</span>
+        </a>
+        <a class="contact-link secondary" href="https://github.com/mohamedhamdy68686-tech" target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">⌘</span>
+          <span>GitHub Profile</span>
+        </a>
+      </nav>
+      <p class="footer-note">Made with HTML &amp; CSS</p>
+    </section>
+  </main>
+
+  <script>
+    const languageToggle = document.getElementById("languageToggle");
+    const englishContent = document.getElementById("englishContent");
+    const arabicContent = document.getElementById("arabicContent");
+
+    languageToggle.addEventListener("click", () => {
+      const showArabic = englishContent.hidden === false;
+      englishContent.hidden = showArabic;
+      arabicContent.hidden = !showArabic;
+      languageToggle.textContent = showArabic ? "English" : "العربية";
+      languageToggle.setAttribute("aria-label", showArabic ? "Switch to English" : "Switch to Arabic");
+      document.documentElement.lang = showArabic ? "ar" : "en";
+      document.documentElement.dir = showArabic ? "rtl" : "ltr";
+    });
+  </script>
+</body>
+</html>
